@@ -113,6 +113,18 @@ open(`<p style="font-size:1rem">りんごが ${all}こ あります。<br>${eat?
 let got=0;for(let i=0;i<all;i++){const b=btn('🍎',()=>{const off=b.style.opacity!=='0.2';b.style.opacity=off?'0.2':'1';got+=off?1:-1},$('tree'));b.style.fontSize='1.6rem'}
 btn('できた！',()=>{const say=(eat?'のこりは '+rest:'とるのは '+take)+'こ';if(got===take){$('box').querySelectorAll('button').forEach(b=>b.disabled=true);$('hint').textContent='せいかい！ '+say;btn('つぎへ',()=>apple(n+1,score+5),$('hint'))}else wrong('ざんねん。'+say+'だよ',()=>result(score))},$('ch'));
 btn('やめる',()=>result(score),$('ch'))}
+let timer;
+function fx(k){clearTimeout(timer);const p=$('pet');p.setAttribute('class',k);
+const i={food:'🥕',snack:'🍰',play:'🎾',bath:'🫧',sleep:'💤'}[k];
+p.insertAdjacentHTML('beforeend',`<g class="up"><text x="35" y="120" font-size="30">${i}</text><text x="140" y="90" font-size="30">${i}</text></g>`);
+timer=setTimeout(()=>{if($('box').hidden)render($('say').textContent)},2500)}
+function care(k){tick();if(!s.born){s.born=s.t=Date.now();s.stage=1;return render('うまれた！ よろしくね')}
+const g=Math.min(2,s.streak>>1);
+ask('おせわ '+'★'.repeat(g+1),()=>{s.streak++;tick();
+const[,name,m,add]=A[k],n=Math.min(2,s.streak>>1),got=s[m]<80?1+n:0;
+M.forEach(([x])=>s[x]=clamp(s[x]-(x===m?0:8)));s[m]=clamp(s[m]+add*(1+n*.3));
+if(k==='play')s.e=clamp(s.e-7);if(k==='bath')s.poop=0;if(got&&k in s)s[k]++;s.cp+=got;
+close(name+'！ '+(got?'おせわポイント +'+got:'いまは まんぞく みたい'));fx(k)})}
 const P3=p=>`<polygon points="${p}"/>`;
 const SH=[['まる',['<circle cx="30" cy="30" r="25"/>','<circle cx="30" cy="30" r="15"/>','<ellipse cx="30" cy="30" rx="27" ry="17"/>']],
 ['さんかく',[P3('30,5 55,52 5,52'),P3('8,8 8,52 56,52'),P3('4,20 56,20 30,48')]],
